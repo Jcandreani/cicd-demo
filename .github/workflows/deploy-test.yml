@@ -1,0 +1,34 @@
+# Nombre del workflow (como aparecerá en GitHub Actions)
+name: Deploy to Test
+
+# Se ejecuta automáticamente cada vez que hacés push o merge a la rama main
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  # Job principal: deploy-test
+  deploy-test:
+    runs-on: ubuntu-latest  # Corre en una VM Linux
+
+    steps:
+      # 1️⃣ Descarga el código fuente del repositorio
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      # 2️⃣ Instala Node.js (opcional, solo si necesitás npm o build)
+      - name: Setup Node (optional)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 3️⃣ Publica el contenido en la rama gh-pages-test
+      # Esta rama se usa para el entorno de pruebas
+      - name: Deploy to test environment
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: .
+          publish_branch: gh-pages-test
+

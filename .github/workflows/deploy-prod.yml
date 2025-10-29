@@ -1,0 +1,44 @@
+# Nombre del workflow (se mostrará en GitHub Actions)
+name: Deploy to Production
+
+# Este workflow se ejecuta manualmente desde la interfaz de Actions
+# Te pedirá una confirmación antes de desplegar en producción
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Confirmar despliegue a producción (escribir "yes" para continuar)'
+        required: true
+        default: 'no'
+
+jobs:
+  # Job principal: deploy-prod
+  deploy-prod:
+    # Solo se ejecuta si el input de confirmación fue "yes"
+    if: ${{ github.event.inputs.confirm == 'yes' }}
+    runs-on: ubuntu-latest  # Máquina Linux donde corre el job
+
+    steps:
+      # 1️⃣ Descarga el código fuente del repositorio
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      # 2️⃣ (Opcional) Instala Node.js si necesitás ejecutar builds o scripts
+      - name: Setup Node (optional)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 3️⃣ Publica el contenido en la rama gh-pages (producción)
+      # Esta rama es la que GitHub Pages usa como sitio final
+      - name: Deploy to production
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: .   # Carpeta raíz del contenido
+          publish_branch: gh-pages  # Rama de producción (deploy final)
+
+      # 🔔 Mensaje final de confirmación en logs
+      - name: Notify success
+        run: echo "✅ Despliegue completado en rama gh-pages (producción)."
+

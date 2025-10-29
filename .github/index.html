@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Despliegue CI/CD - GitHub Actions</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Detecta el entorno según la URL actual
+    document.addEventListener("DOMContentLoaded", () => {
+      const envSpan = document.getElementById("env");
+      const body = document.body;
+      const url = window.location.href;
+
+      if (url.includes("gh-pages-test")) {
+        envSpan.textContent = "TEST";
+        body.classList.add("test");
+      } else {
+        envSpan.textContent = "PRODUCCIÓN";
+        body.classList.add("prod");
+      }
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 Despliegue Automático CI/CD</h1>
+    <p>Entorno actual: <strong id="env">Detectando...</strong></p>
+    <p>Repositorio GitHub Actions funcionando correctamente.</p>
+    <p class="version">Versión: 1.0.0</p>
+  </div>
+</body>
+</html>
+
